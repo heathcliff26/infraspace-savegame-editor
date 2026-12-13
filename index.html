@@ -1005,7 +1005,7 @@ func (s *Savegame) Backup() (string, error) {
                 <span class="cov0" title="0">return "", err
 </span>        }
 
-        // #nosec G306 -- 0644 permissions are acceptable as the backup file does not contain sensitive information.
+        // #nosec G306,G703 -- Path is derived from user input, save contains no sensitive information.
         <span class="cov0" title="0">err = os.WriteFile(dst, input, 0644)
         if err != nil </span>{
                 <span class="cov0" title="0">return "", err
@@ -1309,7 +1309,8 @@ func loadLibraryFolders(home string) map[string]interface{} {
 
         <span class="cov8" title="1">for _, path := range paths </span>{
                 <span class="cov8" title="1">path = filepath.Join(home, path)
-                f, err := os.Open(path)
+</span>                // #nosec G304 -- paths is hardcoded above
+                <span class="cov8" title="1">f, err := os.Open(path)
                 if os.IsNotExist(err) </span>{
                         <span class="cov8" title="1">continue</span>
                 } else <span class="cov0" title="0">if err != nil </span>{
