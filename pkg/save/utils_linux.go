@@ -6,7 +6,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/andygrunwald/vdf"
+	"github.com/andygrunwald/vdf/v2"
 )
 
 func DefaultSaveLocation() (string, error) {
