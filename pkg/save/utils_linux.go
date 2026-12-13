@@ -43,6 +43,7 @@ func loadLibraryFolders(home string) map[string]interface{} {
 
 	for _, path := range paths {
 		path = filepath.Join(home, path)
+		// #nosec G304 -- paths is hardcoded above
 		f, err := os.Open(path)
 		if os.IsNotExist(err) {
 			continue
