@@ -66,7 +66,7 @@ func (s *Savegame) Backup() (string, error) {
 		return "", err
 	}
 
-	// #nosec G306 -- 0644 permissions are acceptable as the backup file does not contain sensitive information.
+	// #nosec G306,G703 -- Path is derived from user input, save contains no sensitive information.
 	err = os.WriteFile(dst, input, 0644)
 	if err != nil {
 		return "", err
